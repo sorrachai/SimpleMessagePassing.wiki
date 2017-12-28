@@ -1,6 +1,7 @@
 Prerequisites:
 1. Have running AWS instances with java installed.
-
+2. For each instance, set security group to open to incoming tcp connection. If you are not sure, you can set open to the world for this purpose, e.g., all traffic, all port, all range. Later, you can set appropriate inbound security group rules.
+  
 Summary: use JDBC_PING along with free mySQL database website (e.g., GearHost); also need to specify public/private ip address in tcp for each instance. 
 
 Steps:
