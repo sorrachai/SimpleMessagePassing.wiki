@@ -1,3 +1,6 @@
+### Goal
+To run identical commands on multiple EC2 instances simultaneously via ssh. We need to use common public key for each instance, see also reference [[1]](https://stackoverflow.com/a/10207871/2959347). 
+
 ### Instructions
 1. Setup for AWS-instances:
   * Upload local public-key to AWS EC2. Follow instruction from https://alestic.com/2010/10/ec2-ssh-keys/
@@ -8,6 +11,7 @@
 run the following command: 
 
 ``` ./csshX --ssh_args  '-i path-to-private-key/your_private_key -o ServerAliveInterval=60' --host path-to-file/hostlist.txt ```
+
 where hostlist.txt contains a list of user@YOUR_INSTANCE_PUBLIC_IPv4
 ### Example of hostlist.txt
 ```
