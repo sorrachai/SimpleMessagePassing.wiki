@@ -7,7 +7,7 @@ Steps:
 1. Prepare executable jar file, configuration file, and a setup script [aws-setup.sh](https://github.com/sorrachai/SimpleMessagePassing/blob/master/SimpleMessagePassing/scripts/aws-setup.sh) to upload to a public host.
 2. Generate all instances ip-address 'hostlist.txt' by [aws-cli-command](https://gist.github.com/sorrachai/2b462440b7733961aabd4e8eba73ba11)
 3. run cluster-ssh for MacOS using 'hostlist.txt'
-4. run the following set of command via cluster-ssh: 
+4. run the following set of commands via cluster-ssh: 
 ```
 sudo wget -N http://YOUR.HOST.COM/aws-setup.sh
 sudo chmod 777 aws-setup.sh
