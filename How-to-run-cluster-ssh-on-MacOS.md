@@ -19,7 +19,16 @@ ubuntu@123.456.789.101
 ubuntu@123.456.789.102
 ubuntu@123.456.789.103 
 ```
+One can obtain hostlist.txt from the following aws-cli [command](https://gist.github.com/sorrachai/2b462440b7733961aabd4e8eba73ba11):
 
+```
+rm hostlist.txt 
+for region in `aws ec2 describe-regions --query Regions[*].[RegionName] --output text`
+do
+     aws ec2 describe-instances --region $region  --filter "Name=instance-state-code,Values=16" --query Reservations[].Instances[].PublicIpAddress --output text >> hostlist.txt
+done
+sed -i -e 's/^/ubuntu@/' hostlist.txt
+```
 ### References
 [1] https://stackoverflow.com/a/10207871/2959347
 
