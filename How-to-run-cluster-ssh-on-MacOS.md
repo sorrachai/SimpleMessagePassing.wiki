@@ -25,9 +25,11 @@ One can obtain hostlist.txt from the following aws-cli [command](https://gist.gi
 rm hostlist.txt 
 for region in `aws ec2 describe-regions --query Regions[*].[RegionName] --output text`
 do
-     aws ec2 describe-instances --region $region  --filter "Name=instance-state-code,Values=16" --query Reservations[].Instances[].PublicIpAddress --output text >> hostlist.txt
+     aws ec2 describe-instances --region $region  --filter "Name=instance-state-code,Values=16" --query Reservations[].Instances[].PublicIpAddress --output text >> hostlistraw.txt
 done
+tr '\t' '\n' < hostlistraw.txt > hostlist.txt
 sed -i -e 's/^/ubuntu@/' hostlist.txt
+rm hostlistraw.txt
 ```
 ### References
 [1] https://stackoverflow.com/a/10207871/2959347
